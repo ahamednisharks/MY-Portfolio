@@ -18,7 +18,7 @@ nvm use 24.22.3
 ```bash
 npm install
 npm start          # http://localhost:4200
-npm run build      # production build → dist/nishar-portfolio/browser
+npm run build      # production build → dist/
 ```
 
 ## Edit content
@@ -43,5 +43,15 @@ src/app/
 
 ## Deploy
 
-`dist/nishar-portfolio/browser` is a static site, so it can be hosted on Netlify, Vercel, Firebase Hosting or GitHub Pages.
+`dist/` is a static site, so it can be hosted on Render, Netlify, Vercel, Firebase Hosting or GitHub Pages.
+
+**Render (Static Site) settings:**
+
+| Setting           | Value                              |
+| ----------------- | ---------------------------------- |
+| Root Directory    | _(leave empty)_                    |
+| Build Command     | `npm install && npm run build`     |
+| Publish Directory | `dist`                             |
+
+Render reads the Node version from `.node-version` (24.22.3).
 Once you have a domain, change `og:image` in `src/index.html` to an absolute URL (for example `https://your-domain/images/og-image.jpg`) so LinkedIn and WhatsApp show the preview card.
