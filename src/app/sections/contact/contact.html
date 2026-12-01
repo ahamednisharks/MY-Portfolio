@@ -1,0 +1,87 @@
+<section id="contact" class="section">
+  <div class="container">
+    <div class="panel" appReveal="scale">
+      <div class="decor" aria-hidden="true">
+        <span class="d1"></span>
+        <span class="d2"></span>
+        <span class="d3"></span>
+      </div>
+
+      <div class="info">
+        <span class="eyebrow">Let's Talk</span>
+        <h2>Got a project in mind?</h2>
+        <p class="lead">
+          I'm open to full-time roles, freelance work and collaborations. Send a message and I'll get back to you soon.
+        </p>
+
+        <ul class="channels">
+          <li>
+            <span class="ch-icon"><app-icon name="mail" /></span>
+            <span class="ch-text">
+              <small>Email</small>
+              <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+            </span>
+            <button type="button" class="copy" (click)="copyEmail()" [attr.aria-label]="copied() ? 'Email copied' : 'Copy email address'">
+              <app-icon [name]="copied() ? 'check' : 'copy'" />
+            </button>
+            <span class="toast" [class.show]="copied()" aria-live="polite">{{ copied() ? 'Copied!' : '' }}</span>
+          </li>
+          <li>
+            <span class="ch-icon"><app-icon name="phone" /></span>
+            <span class="ch-text">
+              <small>Phone</small>
+              <a [href]="profile.phoneHref">{{ profile.phone }}</a>
+            </span>
+          </li>
+          <li>
+            <span class="ch-icon"><app-icon name="linkedin" /></span>
+            <span class="ch-text">
+              <small>LinkedIn</small>
+              <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">in/ahamed-nishar-ksan</a>
+            </span>
+          </li>
+          <li>
+            <span class="ch-icon"><app-icon name="map-pin" /></span>
+            <span class="ch-text">
+              <small>Location</small>
+              <span>{{ profile.location }}</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form" (submit)="send($event)" novalidate>
+        <h3>Send a message</h3>
+        <div class="row">
+          <label>
+            <span>Your name</span>
+            <input name="name" type="text" autocomplete="name" placeholder="Jane Doe" required />
+          </label>
+          <label>
+            <span>Your email</span>
+            <input name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
+          </label>
+        </div>
+        <label>
+          <span>Subject</span>
+          <input name="subject" type="text" placeholder="Project, role or collaboration" />
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="5" placeholder="Tell me a little about what you need…" required></textarea>
+        </label>
+        <button class="btn btn-primary submit" type="submit">
+          Send Message
+          <app-icon class="slide" name="send" />
+        </button>
+        <p class="hint" aria-live="polite">
+          @if (sent()) {
+            <app-icon name="check-circle" /> Your email app should open with the message ready to send.
+          } @else {
+            This opens your email app with the message pre-filled.
+          }
+        </p>
+      </form>
+    </div>
+  </div>
+</section>

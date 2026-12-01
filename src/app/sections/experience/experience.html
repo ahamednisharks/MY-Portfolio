@@ -1,0 +1,86 @@
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" appReveal>My Journey</span>
+        <h2 class="section-title" appReveal [revealDelay]="60">Experience &amp; <em>Education</em></h2>
+      </div>
+      <p class="section-lead" appReveal [revealDelay]="120">
+        Hands-on, end-to-end product work in a client-facing team — from requirements to production.
+      </p>
+    </div>
+
+    <div class="bento">
+      @for (job of jobs; track job.company) {
+        <article class="tile job" appReveal>
+          <header class="job-head">
+            <span class="logo">{{ job.logo }}</span>
+            <div class="job-title">
+              <h3>{{ job.role }}</h3>
+              <p>{{ job.company }}</p>
+            </div>
+            @if (job.current) {
+              <span class="now"><span class="dot"></span>Current</span>
+            }
+          </header>
+
+          <div class="meta">
+            <span><app-icon name="calendar" />{{ job.period }}</span>
+            <span><app-icon name="map-pin" />{{ job.location }}</span>
+          </div>
+
+          <p class="summary">{{ job.summary }}</p>
+
+          <ul class="highlights">
+            @for (h of job.highlights; track h) {
+              <li><app-icon name="check" [stroke]="3" />{{ h }}</li>
+            }
+          </ul>
+
+          <ul class="stack">
+            @for (s of job.stack; track s) {
+              <li class="chip">{{ s }}</li>
+            }
+          </ul>
+        </article>
+      }
+
+      @for (edu of education; track edu.degree) {
+        <article class="tile edu" appReveal [revealDelay]="100">
+          <span class="tile-icon"><app-icon name="graduation-cap" /></span>
+          <p class="kicker">Education</p>
+          <h3>{{ edu.degree }}</h3>
+          <p class="muted">{{ edu.school }}, {{ edu.location }}</p>
+          <span class="period"><app-icon name="calendar" />{{ edu.period }}</span>
+        </article>
+      }
+
+      <article class="tile langs" appReveal [revealDelay]="160">
+        <span class="tile-icon"><app-icon name="languages" /></span>
+        <p class="kicker">Languages</p>
+        <ul>
+          @for (lang of languages; track lang.name) {
+            <li>
+              <span class="lang-name">{{ lang.name }} <small>{{ lang.level }}</small></span>
+              <span class="lang-dots" [attr.aria-label]="lang.dots + ' out of 5'">
+                @for (d of fiveDots; track d) {
+                  <i [class.on]="d <= lang.dots"></i>
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </article>
+
+      <article class="tile hobbies" appReveal [revealDelay]="220">
+        <span class="tile-icon"><app-icon name="heart" /></span>
+        <p class="kicker">Beyond Code</p>
+        <ul>
+          @for (h of hobbies; track h.label) {
+            <li><app-icon [name]="h.icon" />{{ h.label }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

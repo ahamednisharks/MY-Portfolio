@@ -1,0 +1,70 @@
+<header class="nav" [class.scrolled]="scrolled() || menuOpen()" [class.open]="menuOpen()">
+  <div class="container nav-inner">
+    <a class="brand" href="#home" (click)="closeMenu()" aria-label="Ahamed Nishar — back to top">
+      <span class="brand-mark">{{ profile.initials }}</span>
+      <span class="brand-text">
+        <strong>{{ profile.firstName }} {{ profile.lastName }}</strong>
+        <small>{{ profile.role }}</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      @for (link of links; track link.id) {
+        <a
+          [href]="'#' + link.id"
+          [class.active]="active() === link.id"
+          [attr.aria-current]="active() === link.id ? 'true' : null"
+          (click)="closeMenu()"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="theme.toggle($event)"
+        [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+      >
+        <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" />
+      </button>
+
+      <a class="btn btn-primary btn-sm cv-btn" [href]="profile.resumeUrl" download>
+        Download CV
+        <app-icon name="download" />
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      >
+        <app-icon [name]="menuOpen() ? 'x' : 'menu'" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" [class.show]="menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+    <nav class="container" aria-label="Mobile">
+      @for (link of links; track link.id; let i = $index) {
+        <a
+          [href]="'#' + link.id"
+          [class.active]="active() === link.id"
+          [style.--i]="i"
+          (click)="closeMenu()"
+        >
+          <span class="idx">0{{ i + 1 }}</span>{{ link.label }}
+        </a>
+      }
+      <a class="btn btn-primary" [href]="profile.resumeUrl" download (click)="closeMenu()">
+        Download CV <app-icon name="download" />
+      </a>
+    </nav>
+  </div>
+
+  <div class="progress" #progress aria-hidden="true"></div>
+</header>

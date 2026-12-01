@@ -1,0 +1,109 @@
+<div class="mock" [style.--p]="color()">
+  <div class="glow"></div>
+  <div class="win">
+    <div class="bar">
+      <i></i><i></i><i></i>
+      <span class="url"></span>
+    </div>
+
+    <div class="body">
+      <aside class="side">
+        <span class="brand"></span>
+        <span class="nav on"></span>
+        <span class="nav"></span>
+        <span class="nav"></span>
+        <span class="nav"></span>
+        <span class="nav"></span>
+      </aside>
+
+      <div class="main">
+        @switch (kind()) {
+          @case ('construction') {
+            <div class="head"><b>Site Overview</b><span class="btn">+ New Job</span></div>
+            <div class="kpis">
+              <div class="kpi"><small>Budget</small><b>₹2.4 Cr</b><span class="trend up"></span></div>
+              <div class="kpi"><small>Materials</small><b>142</b><span class="trend"></span></div>
+              <div class="kpi"><small>Sites</small><b>12</b><span class="trend up"></span></div>
+            </div>
+            <div class="split">
+              <div class="panel gantt">
+                <small>Task timeline</small>
+                @for (g of gantt; track $index) {
+                  <div class="g-row">
+                    <span class="g-lbl" [style.width.%]="g.label"></span>
+                    <span class="g-track"
+                      ><span class="g-bar" [style.left.%]="g.s" [style.width.%]="g.w"></span
+                    ></span>
+                  </div>
+                }
+              </div>
+              <div class="panel donut-wrap">
+                <div class="donut-box"><div class="donut" style="--v: 68"></div><b>68%</b></div>
+                <small>Progress</small>
+              </div>
+            </div>
+          }
+
+          @case ('xerox') {
+            <div class="head"><b>Billing</b><span class="btn">E-Invoice</span></div>
+            <div class="split wide">
+              <div class="panel table">
+                <div class="t-row t-head"><span></span><span></span><span></span></div>
+                @for (r of bills; track $index) {
+                  <div class="t-row">
+                    <span class="cell" [style.width.%]="r.a"></span>
+                    <span class="cell" [style.width.%]="r.b"></span>
+                    <span class="status" [class.paid]="r.paid">{{ r.paid ? 'Paid' : 'Due' }}</span>
+                  </div>
+                }
+              </div>
+              <div class="stack-col">
+                <div class="panel">
+                  <small>Stock</small>
+                  <div class="bars">
+                    @for (h of stock; track $index) {
+                      <span [style.height.%]="h"></span>
+                    }
+                  </div>
+                </div>
+                <div class="panel total">
+                  <small>Today</small>
+                  <b>₹48,250</b>
+                </div>
+              </div>
+            </div>
+          }
+
+          @case ('clothes') {
+            <div class="head"><b>Production Flow</b><span class="btn">+ Order</span></div>
+            <div class="stages">
+              @for (s of stages; track s; let i = $index; let last = $last) {
+                <span class="stage" [class.done]="i < 3">{{ s }}</span>
+                @if (!last) {
+                  <span class="arrow"></span>
+                }
+              }
+            </div>
+            <div class="split">
+              <div class="panel chart">
+                <small>Sales</small>
+                <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                  <path class="area" d="M0 34 L12 28 L24 30 L36 20 L48 24 L60 14 L72 18 L84 8 L100 10 L100 40 L0 40Z" />
+                  <path class="line" d="M0 34 L12 28 L24 30 L36 20 L48 24 L60 14 L72 18 L84 8 L100 10" />
+                </svg>
+              </div>
+              <div class="panel inv">
+                @for (it of inventory; track $index) {
+                  <div class="inv-item">
+                    <span class="sw" [style.background]="it.c"></span>
+                    <b>{{ it.n }}</b>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</div>

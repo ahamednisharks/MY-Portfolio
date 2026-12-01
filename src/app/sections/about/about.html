@@ -1,0 +1,79 @@
+<section id="about" class="section section-alt">
+  <div class="container about-grid">
+    <div class="visual" appReveal="left">
+      <p class="note script" aria-hidden="true">
+        Problem<br />Solver
+        <svg viewBox="0 0 80 50" fill="none">
+          <path d="M6 6c10 22 30 34 60 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M54 32l13 10-14 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </p>
+
+      <div class="backdrop" aria-hidden="true"></div>
+
+      <figure class="code-card" aria-label="A code snippet describing Ahamed Nishar">
+        <div class="code-top">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="file">about.ts</span>
+          <span class="lang">TS</span>
+        </div>
+        <pre><code>@for (line of code; track $index; let n = $index) {<span class="line"><span class="ln">{{ n + 1 }}</span><span class="src" [style.padding-left.ch]="line.indent * 2">@for (t of line.tokens; track $index) {<span [class]="'t-' + t[0]">{{ t[1] }}</span>}</span></span>}</code></pre>
+      </figure>
+
+      <img class="avatar" [src]="profile.avatar" alt="" width="480" height="480" loading="lazy" />
+
+      <div class="exp-badge">
+        <span class="exp-icon"><app-icon name="rocket" /></span>
+        <span>
+          <strong>{{ years }}+</strong>
+          <small>Years of<br />Experience</small>
+        </span>
+      </div>
+    </div>
+
+    <div class="content">
+      <span class="eyebrow" appReveal>About Me</span>
+      <h2 class="section-title" appReveal [revealDelay]="60">I'm {{ profile.firstName }} {{ profile.lastName }}</h2>
+      <p class="sub" appReveal [revealDelay]="100">{{ profile.role }}</p>
+
+      <div class="bio" appReveal [revealDelay]="140">
+        <p>
+          I'm a full-stack web developer from Tamil Nadu, India, building business applications with
+          <strong>Angular</strong>, <strong>Node.js</strong> and <strong>PostgreSQL</strong> since 2023. At iSquare
+          Business Solution, I take features from client requirement calls all the way to UI, REST APIs, database
+          design and production deployment.
+        </p>
+        <p>
+          I enjoy turning complex workflows — budgets, approvals, stock and billing — into interfaces that feel simple.
+          Away from the keyboard you'll find me exploring DIY and cooking content, or deep in a strategy game.
+        </p>
+      </div>
+
+      <ul class="stats" appReveal [revealDelay]="200">
+        <li>
+          <strong><span [appCountUp]="years" suffix="+"></span></strong>
+          <span>Years Experience</span>
+        </li>
+        <li>
+          <strong><span [appCountUp]="projectCount" suffix="+"></span></strong>
+          <span>Business Apps Shipped</span>
+        </li>
+        <li>
+          <strong><span [appCountUp]="techCount" suffix="+"></span></strong>
+          <span>Core Technologies</span>
+        </li>
+      </ul>
+
+      <div class="actions" appReveal [revealDelay]="260">
+        <a class="btn btn-primary" href="#contact">
+          Let's Work Together
+          <app-icon class="slide" name="arrow-right" />
+        </a>
+        <a class="btn btn-outline" [href]="profile.resumeUrl" download>
+          Download CV
+          <app-icon name="download" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+<section id="projects" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" appReveal>My Portfolio</span>
+        <h2 class="section-title" appReveal [revealDelay]="60">Featured <em>Projects</em></h2>
+      </div>
+      <p class="section-lead" appReveal [revealDelay]="120">
+        Production apps I've built for clients — from construction site planning to print-shop billing and an apparel
+        ERP. Tap a project for the full story.
+      </p>
+    </div>
+
+    <ul class="grid">
+      @for (p of projects; track p.id; let i = $index) {
+        <li appReveal [revealDelay]="i * 100">
+          <article class="card" [style.--p]="p.color">
+            <button type="button" class="preview" (click)="open(p)" [attr.aria-label]="'View details of ' + p.title">
+              <app-project-mockup [kind]="p.mockup" [color]="p.color" />
+              <span class="view">View details <app-icon name="arrow-up-right" /></span>
+            </button>
+
+            <div class="body">
+              <span class="cat">{{ p.category }}</span>
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.description }}</p>
+
+              <ul class="tags">
+                @for (s of p.stack; track s) {
+                  <li>{{ s }}</li>
+                }
+              </ul>
+
+              <div class="foot">
+                <span class="private"><app-icon name="lock" /> Client project</span>
+                <button type="button" class="more" (click)="open(p)" [attr.aria-label]="'Read case study: ' + p.title">
+                  <app-icon name="arrow-up-right" />
+                </button>
+              </div>
+            </div>
+          </article>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <dialog
+    #dialog
+    class="modal"
+    aria-labelledby="project-title"
+    (click)="onDialogClick($event)"
+    (close)="selected.set(null)"
+  >
+    @if (selected(); as p) {
+      <div class="modal-inner" [style.--p]="p.color">
+        <button type="button" class="close" (click)="close()" aria-label="Close">
+          <app-icon name="x" />
+        </button>
+
+        <div class="modal-hero">
+          <app-project-mockup class="modal-mock" [kind]="p.mockup" [color]="p.color" />
+        </div>
+
+        <div class="modal-body">
+          <span class="cat">{{ p.category }}</span>
+          <h3 id="project-title">{{ p.title }}</h3>
+          <p class="desc">{{ p.description }}</p>
+
+          <div class="cols">
+            <div>
+              <h4>What I did</h4>
+              <ul class="did">
+                @for (h of p.highlights; track h) {
+                  <li><app-icon name="check" [stroke]="3" />{{ h }}</li>
+                }
+              </ul>
+            </div>
+
+            <div>
+              <h4>Key features</h4>
+              <ul class="features">
+                @for (f of p.features; track f) {
+                  <li class="chip">{{ f }}</li>
+                }
+              </ul>
+
+              <h4>Tech stack</h4>
+              <ul class="features">
+                @for (s of p.stack; track s) {
+                  <li class="chip stack">{{ s }}</li>
+                }
+              </ul>
+
+              <p class="note"><app-icon name="lock" /> Built for a client — source and live app are private.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </dialog>
+</section>

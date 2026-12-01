@@ -1,0 +1,65 @@
+<section id="skills" class="section">
+  <div class="container skills-grid">
+    <div class="intro">
+      <span class="eyebrow" appReveal>My Skills</span>
+      <h2 class="section-title" appReveal [revealDelay]="60">
+        Full-Stack Skills That <em>Bring Ideas</em> to Life
+      </h2>
+      <p class="section-lead" appReveal [revealDelay]="120">
+        I use modern tools and a practical, problem-solving mindset to build web apps that are fast, secure and easy
+        to use — from the first screen to the database behind it.
+      </p>
+
+      <div class="cta" appReveal [revealDelay]="180">
+        <a class="btn btn-outline" href="#projects">
+          Explore My Work
+          <app-icon class="slide" name="arrow-right" />
+        </a>
+      </div>
+    </div>
+
+    <div class="right">
+      <ul class="cards">
+        @for (skill of skills; track skill.name; let i = $index) {
+          <li appReveal [revealDelay]="(i % 4) * 80">
+            <article class="card" [style.--brand]="skill.color" [style.--level]="skill.level + '%'">
+              <span class="badge" [style.color]="badgeInk(skill)">
+                @if (badgeIcon(skill); as icon) {
+                  <app-icon [name]="icon" />
+                } @else if (badgeText(skill); as text) {
+                  {{ text }}
+                } @else {
+                  <app-angular-logo />
+                }
+              </span>
+              <h3>{{ skill.name }}</h3>
+              <p>{{ skill.category }}</p>
+              <div class="meter">
+                <div
+                  class="bar"
+                  role="progressbar"
+                  [attr.aria-valuenow]="skill.level"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-label]="skill.name + ' proficiency'"
+                >
+                  <span></span>
+                </div>
+                <span class="pct">{{ skill.level }}%</span>
+              </div>
+            </article>
+          </li>
+        }
+      </ul>
+
+      <div class="tools" appReveal [revealDelay]="120">
+        <p class="tools-label">Also hands-on with</p>
+        <ul>
+          @for (tool of tools; track tool) {
+            <li class="chip">{{ tool }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

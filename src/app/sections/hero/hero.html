@@ -1,0 +1,112 @@
+<section id="home" class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-lines"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="status" appReveal>
+        <span class="pulse"></span>
+        Available for new opportunities
+      </span>
+
+      <p class="hello" appReveal [revealDelay]="60">Hello, I'm</p>
+
+      <h1 class="hero-title" appReveal [revealDelay]="120">
+        {{ profile.firstName }} <span class="accent">{{ profile.lastName }}</span>
+      </h1>
+
+      <p class="hero-role" appReveal [revealDelay]="180">
+        <span class="sr-only">{{ profile.role }}</span>
+        <span aria-hidden="true">{{ typed() }}</span><span class="caret" aria-hidden="true"></span>
+      </p>
+
+      <p class="hero-desc" appReveal [revealDelay]="240">{{ profile.intro }}</p>
+
+      <div class="hero-actions" appReveal [revealDelay]="300">
+        <a class="btn btn-primary" href="#projects">
+          View My Work
+          <app-icon class="slide" name="arrow-right" />
+        </a>
+        <a class="btn btn-outline" href="#contact">
+          Hire Me
+          <app-icon name="mail" />
+        </a>
+      </div>
+
+      <div class="hero-social" appReveal [revealDelay]="360">
+        <span class="label">Find me on</span>
+        <ul>
+          @for (s of socials; track s.label) {
+            <li>
+              <a
+                class="icon-btn"
+                [href]="s.url"
+                [attr.target]="s.external ? '_blank' : null"
+                [attr.rel]="s.external ? 'noopener noreferrer' : null"
+                [attr.aria-label]="s.label"
+                [title]="s.label"
+              >
+                <app-icon [name]="s.icon" />
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero-visual" appReveal="fade" [revealDelay]="150">
+      <div class="shape" aria-hidden="true"></div>
+      <div class="ring" aria-hidden="true"></div>
+      <div class="dots" aria-hidden="true"></div>
+
+      <img
+        class="portrait"
+        [src]="profile.photo"
+        alt="Portrait of {{ profile.firstName }} {{ profile.lastName }}"
+        width="900"
+        height="1286"
+        fetchpriority="high"
+        decoding="async"
+      />
+
+      <p class="note script" aria-hidden="true">
+        Building Better<br />Web Experiences
+        <svg viewBox="0 0 120 60" fill="none" class="note-arrow">
+          <path d="M4 8c30 2 62 14 82 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M72 46l15 3 1-15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </p>
+
+      <div class="float-card exp-card">
+        <span class="exp-icon"><app-icon name="briefcase" /></span>
+        <span>
+          <strong>{{ years }}+ Years</strong>
+          <small>Building web apps</small>
+        </span>
+      </div>
+
+      <div class="float-chip chip-angular">
+        <span class="chip-logo"><app-angular-logo /></span>
+        Angular
+      </div>
+
+      <div class="float-chip chip-node">
+        <span class="chip-logo node"><app-icon name="server" /></span>
+        Node.js
+      </div>
+
+      <div class="float-chip chip-db">
+        <span class="chip-logo db"><app-icon name="database" /></span>
+        PostgreSQL
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-down" href="#skills" aria-label="Scroll to skills">
+    <span>Scroll Down</span>
+    <span class="mouse"><span class="wheel"></span></span>
+  </a>
+</section>
